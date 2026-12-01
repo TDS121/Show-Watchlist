@@ -83,3 +83,64 @@ Part 9: Start your repo
 
 
 
+
+How to run it
+
+You need Node 22.12 or newer, and MongoDB running on port 27017.
+
+First time only (from the Show-Watchlist folder):
+
+```shell
+cd class/backend
+npm install
+cp .env.example .env
+node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+```
+
+Copy what the last command prints and paste it after SESSION_SECRET= in class/backend/.env. Then install the front end:
+
+```shell
+cd ../frontend
+npm install
+```
+
+Every time, start both (two terminals, each from the Show-Watchlist folder):
+
+Terminal 1, the back end:
+
+```shell
+cd class/backend
+npm run dev
+```
+
+It prints "MongoDB connected" and "Listening on http://localhost:3000 (development)".
+
+Terminal 2, the front end:
+
+```shell
+cd class/frontend
+npm run dev
+```
+
+Open the address it prints (usually http://localhost:5173). Type a username and a password of at least 8 characters, then click Create account.
+
+How to find the users in the database
+
+In a third terminal:
+
+```shell
+mongosh watchlist
+```
+
+Then type these one at a time:
+
+```js
+db.users.find({}, { username: 1, created_at: 1 })    // every account, names and dates only
+db.users.findOne({ username: "demo" })               // one account (use lowercase)
+db.users.countDocuments()                            // how many accounts
+db.users.getIndexes()                                // the unique index on username
+db.users.deleteOne({ username: "demo" })             // delete one account
+exit
+```
+
+password_hash is the bcrypt hash. The password itself is never saved.
