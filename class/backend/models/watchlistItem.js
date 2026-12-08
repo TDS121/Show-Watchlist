@@ -13,6 +13,12 @@ const watchlistItemSchema = new mongoose.Schema(
     year: { type: Number, default: null },
     // Link to the poster picture, or "" when the show has none
     image: { type: String, default: "" },
+    // false = still to watch (My watchlist page), true = seen it (Watched page)
+    watched: { type: Boolean, default: false },
+    // 1 to 5 stars, or null when it hasn't been rated yet
+    rating: { type: Number, min: 1, max: 5, default: null },
+    // The episodes that have been ticked off: a list of TVMaze's episode numbers (ids)
+    watched_episodes: { type: [Number], default: [] },
   },
   {
     // Saves added_at as a date, like createdAt in the todo app

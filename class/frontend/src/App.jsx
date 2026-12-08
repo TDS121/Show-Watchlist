@@ -1,15 +1,18 @@
 // adapted from lab 9 - App.jsx (steps 12 and 15): isLoggedIn and username
-// state, and a ternary that shows Hello or the Login form
+// state, and a ternary that shows the pages or the Login form
 import { useEffect, useState } from "react";
 import "./App.css";
 import Login from "./Login.jsx";
 import Watchlist from "./Watchlist.jsx";
 
-// The whole page: the login form when nobody is logged in,
-// Hello and the watchlist when someone is.
+// The whole page: a header bar on top, then the login form when nobody
+// is logged in, or the pages when someone is.
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [username, setUsername] = useState("");
+  // Dark mode. The browser remembers the choice in localStorage,
+  // so it's still dark after a reload.
+  const [isDark, setIsDark] = useState(localStorage.getItem("theme") === "dark");
 
   // When the page loads, ask the back end if this browser is already logged
   // in (the cookie goes along by itself), so a reload doesn't log you out.
@@ -47,18 +50,28 @@ function App() {
     setUsername("");
   }
 
+  // The Dark mode / Light mode button
+  function handleTheme() {
+    localStorage.setItem("theme", isDark ? "light" : "dark");
+    setIsDark(!isDark);
+  }
+
   return (
-    <div className="App">
-      <h1>🎬 Watchlist</h1>
-      {isLoggedIn ? (
-        <div>
-          <h2>Hello, {username}!</h2>
-          <button onClick={handleLogout}>Log out</button>
-          <Watchlist />
+    // The "dark" class swaps every color in App.css to the dark set
+    <div className={isDark ? "App dark" : "App"}>
+      {/* The header bar: title on the left, the person on the right */}
+      <header className="header">
+        <h1>🎬 Watchlist</h1>
+        <div className="user">
+          {isLoggedIn && <span>Hello, {username}!</span>}
+          <button className="secondary" onClick={handleTheme}>
+            {isDark ? "☀️ Light mode" : "🌙 Dark mode"}
+          </button>
+          {isLoggedIn && <button onClick={handleLogout}>Log out</button>}
         </div>
-      ) : (
-        <Login onLogin={handleLogin} />
-      )}
+      </header>
+
+      <main className="main">{isLoggedIn ? <Watchlist /> : <Login onLogin={handleLogin} />}</main>
     </div>
   );
 }
