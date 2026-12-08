@@ -5,6 +5,7 @@ import mongoose from "mongoose";
 import session from "express-session";
 
 import authRoutes from "./routes/auth.js";
+import watchlistRoutes from "./routes/watchlist.js";
 
 // Constants (npm run dev and npm start read these from your .env file)
 const PORT = process.env.PORT || 3000;
@@ -59,6 +60,7 @@ console.log("MongoDB connected");
 
 // Routes. The browser calls /api/auth/...; Vite (laptop) or nginx (server) takes the /api off.
 app.use("/auth", authRoutes);
+app.use("/watchlist", watchlistRoutes);
 
 // From lab 5 - start the server and say where it's listening
 app.listen(PORT, function () {

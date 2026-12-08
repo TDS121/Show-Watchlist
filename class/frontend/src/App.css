@@ -63,3 +63,81 @@ h1 {
   color: crimson;
   margin: 0;
 }
+
+/* Search: the box and the button side by side */
+.search-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 24px auto 12px;
+}
+
+.search-form input {
+  padding: 8px;
+  font-size: 16px;
+  width: 260px;
+  max-width: 60vw;
+}
+
+.status {
+  color: #555;
+}
+
+/* The results. From lab 8 - the .contact card */
+.shows {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.show {
+  width: 170px;
+  padding: 12px;
+  border-radius: 8px;
+  background-color: white;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.show h3 {
+  margin: 8px 0 4px;
+  font-size: 16px;
+}
+
+.show p {
+  margin: 0;
+  color: #555;
+}
+
+.poster {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.no-poster {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #dde3ec;
+  color: #555;
+}
+
+/* The Add to watchlist / Remove button on a card */
+.show button {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+/* A button that can't be clicked ("On your list") */
+.App button:disabled {
+  background-color: #9aa3b5;
+  cursor: default;
+}
+
+h2 {
+  margin-top: 32px;
+}

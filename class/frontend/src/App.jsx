@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 import Login from "./Login.jsx";
+import Watchlist from "./Watchlist.jsx";
 
-// The whole page: the login form when nobody is logged in, Hello when someone is.
+// The whole page: the login form when nobody is logged in,
+// Hello and the watchlist when someone is.
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
   const [username, setUsername] = useState("");
@@ -52,6 +54,7 @@ function App() {
         <div>
           <h2>Hello, {username}!</h2>
           <button onClick={handleLogout}>Log out</button>
+          <Watchlist />
         </div>
       ) : (
         <Login onLogin={handleLogin} />
