@@ -1,6 +1,7 @@
 // From lab 9 - Login.jsx: state for what's typed,
 // an error message, and props.onLogin to tell App who logged in
 import { useState } from "react";
+import { API } from "./api.js";
 import Input from "./Input.jsx";
 
 // The login form. "Login" checks an existing account,
@@ -29,7 +30,7 @@ function Login(props) {
       return;
     }
     try {
-      const response = await fetch("/api/auth/" + route, {
+      const response = await fetch(API + "/auth/" + route, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username: username, password: password }),

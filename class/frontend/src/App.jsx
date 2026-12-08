@@ -2,6 +2,7 @@
 // state, and a ternary that shows the pages or the Login form
 import { useEffect, useState } from "react";
 import "./App.css";
+import { API } from "./api.js";
 import Login from "./Login.jsx";
 import Watchlist from "./Watchlist.jsx";
 
@@ -20,7 +21,7 @@ function App() {
   useEffect(function () {
     async function checkLogin() {
       try {
-        const response = await fetch("/api/auth/me");
+        const response = await fetch(API + "/auth/me");
         if (response.ok) {
           const data = await response.json();
           setUsername(data.username);
@@ -42,7 +43,7 @@ function App() {
   // Tell the back end to forget this login, then show the form again
   async function handleLogout() {
     try {
-      await fetch("/api/auth/logout", { method: "POST" });
+      await fetch(API + "/auth/logout", { method: "POST" });
     } catch (err) {
       console.log("couldn't log out:", err);
     }

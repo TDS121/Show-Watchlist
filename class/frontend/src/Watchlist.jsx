@@ -1,6 +1,7 @@
 // From 333FullToDo Todos.jsx - fetch the list when the page loads,
 // then POST to add a show, PUT to change one and DELETE to remove one
 import { useEffect, useState } from "react";
+import { API } from "./api.js";
 import Details from "./Details.jsx";
 import Search from "./Search.jsx";
 import Show from "./Show.jsx";
@@ -22,7 +23,7 @@ function Watchlist() {
   useEffect(function () {
     async function loadWatchlist() {
       try {
-        const response = await fetch("/api/watchlist");
+        const response = await fetch(API + "/watchlist");
         const data = await response.json();
         if (!response.ok) {
           setMessage(data.error);
@@ -40,7 +41,7 @@ function Watchlist() {
   // Saves one show from the search results (the Add to watchlist button)
   async function addShow(show) {
     try {
-      const response = await fetch("/api/watchlist", {
+      const response = await fetch(API + "/watchlist", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(show),
@@ -64,7 +65,7 @@ function Watchlist() {
   // Takes one show off the list (the Remove button). id is the show's _id in MongoDB.
   async function removeShow(id) {
     try {
-      const response = await fetch("/api/watchlist/" + id, { method: "DELETE" });
+      const response = await fetch(API + "/watchlist/" + id, { method: "DELETE" });
       if (!response.ok) {
         const data = await response.json();
         setMessage(data.error);
@@ -88,7 +89,7 @@ function Watchlist() {
   // From 333FullToDo Todo.jsx - handleUpdate: PUT the change, then update the list
   async function updateShow(id, changes) {
     try {
-      const response = await fetch("/api/watchlist/" + id, {
+      const response = await fetch(API + "/watchlist/" + id, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(changes),
