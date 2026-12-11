@@ -13,8 +13,7 @@ const ENV = process.env.NODE_ENV || "production";
 const DB_CONNECT = process.env.DB_CONNECT || "mongodb://localhost:27017/watchlist";
 const SESSION_SECRET = process.env.SESSION_SECRET;
 
-// The secret signs the login cookie, so don't start without one
-// Got Claude to do the cookies since it is better practice to hahve them and secu// Got Claude to add this check: the secret signs the login cookie, so don't start without onerity
+// Got Claude to add this check: the secret signs the login cookie, so don't start without one
 if (!SESSION_SECRET) {
   console.error("SESSION_SECRET is missing from .env. See .env.example.");
   process.exit(1);
@@ -34,7 +33,7 @@ app.use(morgan("dev"));
 // Turns a JSON body into req.body (the todo app does the same)
 app.use(express.json());
 
-// Got claude to add that express-session remembers who is l// Got Claude to add express-session (remembers who is logged in) and the cookie settings.ogged in and the cookie config.
+// Got Claude to add express-session (remembers who is logged in) and the cookie settings.
 // The browser gets a cookie with a random id; the server keeps the rest.
 app.use(
   session({
